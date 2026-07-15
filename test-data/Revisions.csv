@@ -1,0 +1,7 @@
+Part,Revision,Description,Author,Date
+ASM-CTRL-01,A,"Initial prototype release",Quality Architect,2026-01-10
+ASM-CTRL-01,B,"Fixed trace routing error for oscillator",Quality Architect,2026-03-15
+SYS-WIDGET-01,1.0,"Initial production release",Quality Architect,2026-06-01
+SYS-WIDGET-01,1.1,"Updated controller assembly to Rev B",Quality Architect,2026-07-01
+PCB-CTRL-01,A.1,"Initial Gerber export",Quality Architect,2026-01-02
+PCB-CTRL-01,A.2,"Enlarged power path traces",Quality Architect,2026-01-05

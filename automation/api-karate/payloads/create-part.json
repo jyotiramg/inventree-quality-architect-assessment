@@ -1,0 +1,8 @@
+{
+  "name": "Karate API Resistor",
+  "IPN": "KA-RES-47K",
+  "description": "47k Ohm resistor created during Karate API automated tests",
+  "active": true,
+  "virtual": false,
+  "template": false
+}

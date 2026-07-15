@@ -1,0 +1,10 @@
+Name,Parent,Description
+Electronics,,Electronic components of all kinds
+Electronics/Resistors,Electronics,Resistors (SMD, Through-hole, arrays)
+Electronics/Capacitors,Electronics,Capacitors (ceramic, electrolytic, tantalum)
+Electronics/ICs,Electronics,Integrated Circuits (microcontrollers, op-amps, regulators)
+PCBs,,Printed Circuit Boards (bare and panels)
+Assemblies,,Sub-assemblies and assembled boards
+Mechanical,,Mechanical parts and components
+Mechanical/Enclosures,Mechanical,Enclosures and protective cases
+Systems,,Finished goods and high-level integrations

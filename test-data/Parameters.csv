@@ -1,0 +1,12 @@
+Part,Parameter,Value,Units
+RES-10K-0603,Resistance,10,kOhm
+RES-10K-0603,Tolerance,1,%
+RES-10K-0603,Package,0603,
+CAP-10U-0805,Capacitance,10,uF
+CAP-10U-0805,Voltage,10,V
+CAP-10U-0805,Package,0805,
+MCU-STM32F103,Clock Speed,72,MHz
+MCU-STM32F103,Flash Size,64,KB
+MCU-STM32F103,RAM Size,20,KB
+ENC-CTRL-01,Material,Aluminum,
+ENC-CTRL-01,IP Rating,IP65,

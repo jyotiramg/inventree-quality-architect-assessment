@@ -1,0 +1,10 @@
+{
+  "pk": "#number",
+  "name": "#string",
+  "IPN": "#string",
+  "description": "#string",
+  "active": "#boolean",
+  "virtual": "#boolean",
+  "template": "#boolean",
+  "category": "##number"
+}

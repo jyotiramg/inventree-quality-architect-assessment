@@ -1,0 +1,8 @@
+IPN,Name,Description,Category,Units,Active,Template,Assembly,Component,Purchaseable,Salable,Minimum_Stock
+RES-10K-0603,"Resistor 10k Ohm","10k Ohm chip resistor 0603 1%","Electronics/Resistors",pcs,true,false,false,true,true,false,100
+CAP-10U-0805,"Capacitor 10uF","10uF ceramic capacitor 0805 10V","Electronics/Capacitors",pcs,true,false,false,true,true,false,50
+MCU-STM32F103,"Microcontroller STM32F103","ARM Cortex-M3 MCU 72MHz 64KB Flash LQFP48","Electronics/ICs",pcs,true,false,false,true,true,false,10
+PCB-CTRL-01,"Controller Board PCB","Bare PCB for controller board v1.0","PCBs",pcs,true,false,false,true,true,false,5
+ASM-CTRL-01,"Controller Board Assembly","Fully assembled controller board v1.0","Assemblies",pcs,true,true,true,false,false,true,2
+ENC-CTRL-01,"Controller Enclosure","Aluminum custom extruded housing for controller","Mechanical/Enclosures",pcs,true,false,false,true,true,false,5
+SYS-WIDGET-01,"Widget Main System","Complete retail widget assembly","Systems",pcs,true,true,true,false,false,true,0

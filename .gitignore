@@ -1,0 +1,56 @@
+# Dependencies
+node_modules/
+/jspm_packages/
+target/
+.mvn/
+bin/
+*.class
+
+# Log files
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Playwright Test Reports
+/playwright-report/
+/html-report/
+/test-results/
+playwright/.cache/
+
+# Karate Reports
+/target/
+karate-reports/
+*.karate-reports/
+
+# Docker configuration overrides
+docker/.env
+docker/pgdata/
+docker/static/
+docker/media/
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# IDE Files
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+*.class
+*.pyc
+
+# Local Config files
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+*.local

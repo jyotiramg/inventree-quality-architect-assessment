@@ -1,0 +1,93 @@
+version: "3.8"
+
+services:
+  # Database service
+  inventree-db:
+    image: postgres:15-alpine
+    container_name: inventree-db
+    environment:
+      - POSTGRES_DB=inventree
+      - POSTGRES_USER=inventree
+      - POSTGRES_PASSWORD=inventree_pass
+    volumes:
+      - inventree_db_data:/var/lib/postgresql/data
+    expose:
+      - 5432
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U inventree"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Redis service
+  inventree-redis:
+    image: redis:7-alpine
+    container_name: inventree-redis
+    expose:
+      - 6379
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # InvenTree Application Server
+  inventree-server:
+    image: inventree/inventree:latest
+    container_name: inventree-server
+    expose:
+      - 8000
+    ports:
+      - "8000:8000"
+    depends_on:
+      inventree-db:
+        condition: service_healthy
+      inventree-redis:
+        condition: service_healthy
+    environment:
+      - INVENTREE_DB_ENGINE=postgresql
+      - INVENTREE_DB_NAME=inventree
+      - INVENTREE_DB_USER=inventree
+      - INVENTREE_DB_PASSWORD=inventree_pass
+      - INVENTREE_DB_HOST=inventree-db
+      - INVENTREE_DB_PORT=5432
+      - INVENTREE_CACHE_HOST=inventree-redis
+      - INVENTREE_CACHE_PORT=6379
+      - INVENTREE_DEBUG=True
+      - INVENTREE_SECRET_KEY=supersecretkeyforqualityarchitectassessment
+      - INVENTREE_LOG_LEVEL=WARNING
+    volumes:
+      - inventree_data:/home/inventree/data
+    restart: unless-stopped
+
+  # InvenTree Background Worker
+  inventree-worker:
+    image: inventree/inventree:latest
+    container_name: inventree-worker
+    command: inventree-worker
+    depends_on:
+      inventree-db:
+        condition: service_healthy
+      inventree-redis:
+        condition: service_healthy
+    environment:
+      - INVENTREE_DB_ENGINE=postgresql
+      - INVENTREE_DB_NAME=inventree
+      - INVENTREE_DB_USER=inventree
+      - INVENTREE_DB_PASSWORD=inventree_pass
+      - INVENTREE_DB_HOST=inventree-db
+      - INVENTREE_DB_PORT=5432
+      - INVENTREE_CACHE_HOST=inventree-redis
+      - INVENTREE_CACHE_PORT=6379
+      - INVENTREE_DEBUG=True
+      - INVENTREE_SECRET_KEY=supersecretkeyforqualityarchitectassessment
+      - INVENTREE_LOG_LEVEL=WARNING
+    volumes:
+      - inventree_data:/home/inventree/data
+    restart: unless-stopped
+
+volumes:
+  inventree_db_data:
+  inventree_data:
